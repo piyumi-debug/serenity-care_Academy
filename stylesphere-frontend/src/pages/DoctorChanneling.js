@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaUserMd } from "react-icons/fa";
-import { submitContactMessage, getDoctors } from "../api/doctorApi";
-
+// import { submitContactMessage, getDoctors } from "../api/doctorApi";
+import { getDoctors, bookAppointment } from "../api/doctorappointmentApi";
 const DoctorChanneling = () => {
     const [formData, setFormData] = useState({
         name: "",
@@ -40,16 +40,16 @@ const DoctorChanneling = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            console.log("📨 Sending appointment request:", formData);
-            await submitContactMessage(formData);
+            await bookAppointment(formData);  // <-- updated function name
             setSubmitted(true);
             setFormData({ name: "", email: "", doctor: "", date: "", message: "" });
-            setTimeout(() => setSubmitted(false), 5000);
+            setTimeout(() => setSubmitted(false), 15000);
         } catch (error) {
-            console.error("❌ Failed to submit appointment:", error.message);
-            alert("❌ Something went wrong. Please try again later.");
+            console.error("❌ Failed to book appointment:", error.message);
+            alert("Something went wrong. Please try again.");
         }
     };
+
 
     return (
         <div className="min-h-screen bg-gradient-to-tr from-pink-50 via-purple-50 to-rose-50">
@@ -176,11 +176,11 @@ const DoctorChanneling = () => {
                         </h3>
                         <div className="flex items-center gap-4">
                             <FaMapMarkerAlt className="text-xl text-pink-600" />
-                            <span>123 Harmony St, Colombo, Sri Lanka</span>
+                            <span>SerenityCare Academy,Sri Lanka</span>
                         </div>
                         <div className="flex items-center gap-4">
                             <FaPhone className="text-xl text-pink-600" />
-                            <span>+94 71 234 5678</span>
+                            <span>+94 71 131 0123</span>
                         </div>
                         <div className="flex items-center gap-4">
                             <FaEnvelope className="text-xl text-pink-600" />

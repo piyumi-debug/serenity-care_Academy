@@ -1,26 +1,49 @@
 import React from 'react';
-import CasualSummerDress from '../images/CasualSummerDress.jpg';
-import MensPoloShirt from '../images/MensPoloShirt.jpg';
-import KidsFunHoodie from '../images/KidsFunHoodie.jpg';
-import StylishHandbag from '../images/StylishHandbag.jpg';
+import GuidedMeditation from '../images/GuidedMeditation.jpg';
+import MoodTracker from '../images/MoodTracker.jpeg';
+import SleepSupport from '../images/SleepSupport.webp';
+import BreathingExercise from '../images/BreathingExercise.webp';
 
-const products = [
-    { name: 'Casual Summer Dress', price: 'RS.2199.99', image: CasualSummerDress },
-    { name: 'Men’s Polo Shirt', price: 'RS.2399.99', image: MensPoloShirt },
-    { name: 'Kids’ Fun Hoodie', price: 'RS.1990', image: KidsFunHoodie },
-    { name: 'Stylish Handbag', price: 'RS.3750', image: StylishHandbag },
+const tools = [
+    {
+        name: 'Guided Meditation',
+        description: 'Calm your mind with gentle guided sessions.',
+        image: GuidedMeditation,
+    },
+    {
+        name: 'Mood Tracker',
+        description: 'Track your emotions and gain insights over time.',
+        image: MoodTracker,
+    },
+    {
+        name: 'Sleep Support Audio',
+        description: 'Soothing music and sleep routines for better rest.',
+        image: SleepSupport,
+    },
+    {
+        name: 'Breathing Exercises',
+        description: 'Relieve anxiety with guided breathing techniques.',
+        image: BreathingExercise,
+    },
 ];
 
-function TrendingProducts() {
+function FeaturedWellnessTools() {
     return (
-        <section className="py-10 px-4 text-center bg-gray-50">
-            <h2 className="text-2xl font-bold mb-6">Trending Products</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {products.map((prod, index) => (
+        <section className="py-12 px-4 text-center bg-gradient-to-b from-white to-gray-50">
+            <h2 className="text-3xl font-bold text-purple-800 mb-6">Featured Wellness Tools</h2>
+            <p className="text-gray-600 max-w-xl mx-auto mb-10">
+                These tools are designed to help you relax, reflect, and support your mental well-being — anytime you need a moment of peace.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                {tools.map((tool, index) => (
                     <div key={index} className="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition">
-                        <img src={prod.image} alt={prod.name} className="w-full h-40 object-cover rounded-md mb-2" />
-                        <p className="font-medium">{prod.name}</p>
-                        <p className="text-pink-600 font-bold">{prod.price}</p>
+                        <img
+                            src={tool.image}
+                            alt={tool.name}
+                            className="w-full h-40 object-cover rounded-md mb-4"
+                        />
+                        <h3 className="text-lg font-semibold text-purple-700 mb-1">{tool.name}</h3>
+                        <p className="text-sm text-gray-600">{tool.description}</p>
                     </div>
                 ))}
             </div>
@@ -28,4 +51,4 @@ function TrendingProducts() {
     );
 }
 
-export default TrendingProducts;
+export default FeaturedWellnessTools;
